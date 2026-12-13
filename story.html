@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Our Story | Cocoa Velvet</title>
+  <link rel="stylesheet" href="index.css">
+</head>
+<body>
+
+  <nav>
+    <a href="index.html" class="logo">COCOA VELVET</a>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="collection.html">Collection</a></li>
+      <li><a href="story.html" class="active">Our Story</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </nav>
+
+  <header class="page-header">
+    <h1>Our <span>Story</span></h1>
+    <p>Chocolate should taste of the place it came from.</p>
+  </header>
+
+  <section>
+    <div class="story-grid">
+      <div class="story-card">
+        <h3>Small Kitchen, Big Idea</h3>
+        <p>We started in a home kitchen with a single cocoa bean roaster and a stubborn belief that chocolate deserved more care.</p>
+      </div>
+      <div class="story-card">
+        <h3>Farmers First</h3>
+        <p>We work directly with cacao growers, paying fair prices and visiting farms every harvest to taste beans at the source.</p>
+      </div>
+      <div class="story-card">
+        <h3>Slow by Design</h3>
+        <p>Every batch is roasted in small quantities and conched for days. We would rather make less than rush a single bar.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="about-band">
+    <h2>Why We Do It</h2>
+    <p>Cocoa Velvet exists to make chocolate you can taste the origin in: the fruit, the earth, the care. Every bar is a little slower, and a little better, for it.</p>
+  </section>
+
+  <footer>
+    <p>&copy; 2026 Cocoa Velvet. Made with care. hello@cocoavelvet.com</p>
+  </footer>
+
+  <script>
+    const cards = document.querySelectorAll('.story-card');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          entry.target.style.animation = `fadeUp 0.8s ease-out ${i * 0.15}s both`;
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.2 });
+    cards.forEach(card => {
+      card.style.opacity = 0;
+      observer.observe(card);
+    });
+  </script>
+</body>
+</html>
